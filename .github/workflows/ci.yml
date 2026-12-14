@@ -18,12 +18,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install sigma-cli pySigma-backend-kusto pyyaml yamllint
       - name: Lint Sigma YAML rules
-        run: yamllint -d "{extends: relaxed, rules: {line-length: disable}}" rules/sigma/windows
+        run: |
+          yamllint -d '{extends: relaxed, rules: {line-length: disable}}' rules/sigma/windows
       - name: Official sigma check (0 errors, 0 issues)
-        run: sigma check --fail-on-error --fail-on-issues rules/sigma/windows
+        run: |
+          sigma check --fail-on-error --fail-on-issues rules/sigma/windows
       - name: Verify KQL compilation parity
         run: |
           python scripts/compile_kql.py
           git diff --exit-code rules/kql/windows
-      - name: Verify EVTX SHA-256 manifest
-        run: python scripts/fetch_evtx_samples.py --verify-only
+      - name: Fetch and verify EVTX SHA-256 manifest
+        run: |
+          python scripts/fetch_evtx_samples.py
