@@ -1,0 +1,5 @@
+// Compiled from rules/sigma/windows/win_security_lsass_handle_access.yml
+// Command: sigma convert -t kusto -p pipelines/sentinel_tables.yml -p azure_monitor rules/sigma/windows/win_security_lsass_handle_access.yml
+
+SecurityEvent
+| where ((EventID in~ ("4656", "4663")) and ObjectName endswith "\\lsass.exe") and (not((NewProcessName endswith "\\MsMpEng.exe" or NewProcessName endswith "\\csrss.exe" or NewProcessName endswith "\\wininit.exe" or NewProcessName endswith "\\svchost.exe" or NewProcessName endswith "\\taskmgr.exe")))

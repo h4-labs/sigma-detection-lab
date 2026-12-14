@@ -1,0 +1,28 @@
+title: Active Directory DCSync Directory Replication Access
+id: d8fb1a06-cf5a-4fd6-8c2a-8b5a996fc536
+status: experimental
+description: Detects Security Event ID 4662 requesting DS-Replication-Get-Changes extended rights from non-machine accounts indicative of DCSync credential extraction.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.credential-access
+  - attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    AccessMask|endswith: '100'
+    Properties|contains:
+      - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+      - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+      - '89e95b76-444d-4c62-991a-0facbeda640c'
+  filter_main_dc:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_main_dc
+falsepositives:
+  - Legitimate Active Directory replication performed by misconfigured non-machine accounts or Azure AD Connect sync accounts
+level: critical

@@ -1,0 +1,22 @@
+title: Windows System Event Log Cleared
+id: 241072ae-72c2-406a-8cbd-bb26a288f8a0
+status: experimental
+description: Detects clearing of the Windows System or operational Event Logs via Event ID 104.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 104
+    Provider|exists: true
+  condition: selection
+falsepositives:
+  - Authorized administrative log archival and cleanup scripts
+level: high

@@ -1,0 +1,31 @@
+title: Scheduled Task Creation Spawning Script or LOLBin Payload
+id: c496c5b8-4c00-4871-8d19-8bc5c8c99cd1
+status: experimental
+description: Detects schtasks.exe creating scheduled tasks that invoke mshta, powershell, rundll32, wscript, or regsvr32.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_create:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|windash|contains: '-create'
+  selection_payload:
+    CommandLine|contains:
+      - 'mshta'
+      - 'powershell'
+      - 'rundll32'
+      - 'wscript'
+      - 'regsvr32'
+  condition: selection_create and selection_payload
+falsepositives:
+  - Administrative maintenance tasks invoking PowerShell scripts with signed configurations
+level: high

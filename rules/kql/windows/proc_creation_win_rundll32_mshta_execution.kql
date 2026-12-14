@@ -1,0 +1,5 @@
+// Compiled from rules/sigma/windows/proc_creation_win_rundll32_mshta_execution.yml
+// Command: sigma convert -t kusto -p pipelines/sentinel_tables.yml -p azure_monitor rules/sigma/windows/proc_creation_win_rundll32_mshta_execution.yml
+
+SecurityEvent
+| where (NewProcessName endswith "\\rundll32.exe" and (CommandLine contains "javascript:" or CommandLine contains "RunHTMLApplication")) or (NewProcessName endswith "\\mshta.exe" and (CommandLine contains "http://" or CommandLine contains "https://"))

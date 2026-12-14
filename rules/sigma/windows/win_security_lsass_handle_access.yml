@@ -1,0 +1,32 @@
+title: LSASS Process Handle Access via Windows Security Auditing
+id: 0b0eae31-4e7e-4379-9b1f-410757cf0a30
+status: experimental
+description: Detects Windows Security Event IDs 4656 and 4663 requesting process handle access to lsass.exe.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4656
+      - 4663
+    ObjectType: 'Process'
+    ObjectName|endswith: '\lsass.exe'
+  filter_main_system:
+    ProcessName|endswith:
+      - '\MsMpEng.exe'
+      - '\csrss.exe'
+      - '\wininit.exe'
+      - '\svchost.exe'
+      - '\taskmgr.exe'
+  condition: selection and not filter_main_system
+falsepositives:
+  - Endpoint security sensors or authorized memory dump utilities auditing lsass.exe handles
+level: high

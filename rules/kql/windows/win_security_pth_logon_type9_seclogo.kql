@@ -1,0 +1,5 @@
+// Compiled from rules/sigma/windows/win_security_pth_logon_type9_seclogo.yml
+// Command: sigma convert -t kusto -p pipelines/sentinel_tables.yml -p azure_monitor rules/sigma/windows/win_security_pth_logon_type9_seclogo.yml
+
+SecurityEvent
+| where EventID == 4624 and LogonType == 9 and LogonProcessName =~ "seclogo" and AuthenticationPackageName =~ "Negotiate"

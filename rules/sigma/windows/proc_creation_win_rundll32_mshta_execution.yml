@@ -1,0 +1,30 @@
+title: Rundll32 Script Execution and Remote Mshta Staging
+id: f6e412cc-1afb-422f-8e46-ee6eb37ca86f
+status: experimental
+description: Detects rundll32.exe invoking mshtml RunHTMLApplication JavaScript cradles or mshta.exe fetching remote HTTP/HTTPS payloads.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.stealth
+  - attack.t1218.005
+  - attack.t1218.011
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_rundll:
+    Image|endswith: '\rundll32.exe'
+    CommandLine|contains:
+      - 'javascript:'
+      - 'RunHTMLApplication'
+  selection_mshta:
+    Image|endswith: '\mshta.exe'
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+  condition: 1 of selection_*
+falsepositives:
+  - Legacy enterprise HTA administrative applications loaded over internal HTTP
+level: high

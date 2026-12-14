@@ -1,0 +1,24 @@
+title: Pass-the-Hash Logon Type 9 Seclogo Session Creation
+id: 56d0f91d-7a8b-44de-8e56-e7d840946269
+status: experimental
+description: Detects Security Event ID 4624 LogonType 9 (NewCredentials) initiated via seclogo and Negotiate authentication typical of Mimikatz sekurlsa::pth.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.lateral-movement
+  - attack.t1550.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 9
+    LogonProcessName: 'seclogo'
+    AuthenticationPackageName: 'Negotiate'
+  condition: selection
+falsepositives:
+  - Legitimate administrative use of runas.exe with the /netonly switch
+level: medium

@@ -1,0 +1,21 @@
+title: Windows Security Audit Log Cleared
+id: f63c8ce5-4af5-4d2d-b8f9-a8e9703f0301
+status: experimental
+description: Detects clearing of the Windows Security Event Log via Event ID 1102.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Planned log rotation or maintenance by administrators outside SIEM archival
+level: high

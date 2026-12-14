@@ -1,0 +1,33 @@
+title: LSASS Memory Access for Credential Dumping via Sysmon
+id: 842ba4ad-5519-40ae-a8f4-144ca67906d2
+status: experimental
+description: Detects Sysmon ProcessAccess events targeting lsass.exe with high-privilege memory read or full-control access masks.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|endswith:
+      - '1010'
+      - '1410'
+      - '1438'
+      - '143a'
+      - 'fffff'
+  filter_main_defender:
+    SourceImage|endswith:
+      - '\MsMpEng.exe'
+      - '\NisSrv.exe'
+      - '\csrss.exe'
+      - '\wininit.exe'
+  condition: selection and not filter_main_defender
+falsepositives:
+  - Antivirus engines or endpoint telemetry agents scanning process memory
+level: critical

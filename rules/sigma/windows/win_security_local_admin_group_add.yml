@@ -1,0 +1,28 @@
+title: Non-Standard Principal Added to Local Administrators Group
+id: 2cfbd152-5927-48ac-a0c4-0a70d6f83204
+status: experimental
+description: Detects Security Event ID 4732 adding Guest (*-501) or built-in service accounts (S-1-5-20) to the local Administrators group (S-1-5-32-544).
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_group:
+    EventID: 4732
+    TargetSid: 'S-1-5-32-544'
+  selection_member:
+    MemberSid|endswith:
+      - '-501'
+      - 'S-1-5-19'
+      - 'S-1-5-20'
+  condition: selection_group and selection_member
+falsepositives:
+  - Legacy service account provisioning requiring temporary local administrative access
+level: high

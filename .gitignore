@@ -1,0 +1,14 @@
+# Third-party binary EVTX captures & generated JSONL (reproduced via `make fetch`)
+data/
+*.evtx
+*.jsonl
+*.sarif
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

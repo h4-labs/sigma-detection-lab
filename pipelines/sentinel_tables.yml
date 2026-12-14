@@ -1,0 +1,35 @@
+name: Sentinel Custom Table Mappings
+priority: 5
+transformations:
+  - id: map_sysmon_process_access
+    type: set_state
+    key: query_table
+    val: Sysmon
+    rule_conditions:
+      - type: logsource
+        product: windows
+        category: process_access
+  - id: map_windows_system_eventlog
+    type: set_state
+    key: query_table
+    val: Event
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: system
+  - id: map_provider_to_source
+    type: field_name_mapping
+    mapping:
+      Provider: Source
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: system
+  - id: map_windows_security_remaining
+    type: set_state
+    key: query_table
+    val: SecurityEvent
+    rule_conditions:
+      - type: logsource
+        product: windows
+        service: security

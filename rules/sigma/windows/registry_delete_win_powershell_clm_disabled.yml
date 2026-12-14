@@ -1,0 +1,21 @@
+title: PowerShell Constrained Language Mode Registry Tampering
+id: b35e3a4b-3027-4e4e-ad39-a46428684413
+status: experimental
+description: Detects deletion or modification of the __PSLockdownPolicy environment registry value used to enforce PowerShell Constrained Language Mode.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.defense-impairment
+  - attack.t1685
+logsource:
+  category: registry_delete
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: '\__PSLockdownPolicy'
+  condition: selection
+falsepositives:
+  - Administrative group policy or endpoint configuration updates altering PowerShell execution policy
+level: high

@@ -1,0 +1,32 @@
+title: Remote Executable or Script Drop Over Windows Admin Shares
+id: f7d54a84-445f-4d7e-a87b-67fca7077918
+status: experimental
+description: Detects Security Event ID 5145 write access (%%4417) creating executable or script payloads on remote ADMIN$ or C$ administrative shares.
+references:
+  - https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
+author: h4sec
+date: 2026-12-08
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5145
+    ShareName|endswith:
+      - '\ADMIN$'
+      - '\C$'
+    AccessList|contains: '%%4417'
+    RelativeTargetName|endswith:
+      - '.exe'
+      - '.dll'
+      - '.bat'
+      - '.ps1'
+      - '.vbs'
+      - '.hta'
+  condition: selection
+falsepositives:
+  - Software deployment tools such as SCCM or PDQ Deploy staging executables over C$ or ADMIN$
+level: high
