@@ -16,7 +16,7 @@ jobs:
       - name: Install sigma-cli and pySigma Kusto backend
         run: |
           python -m pip install --upgrade pip
-          pip install "pysigma>=0.11,<1.0" "sigma-cli<2.0" pySigma-backend-kusto pyyaml yamllint
+          pip install "pysigma>=0.11,<1.0" "sigma-cli<2.0" "pyparsing<3.2" pySigma-backend-kusto pyyaml yamllint
       - name: Lint Sigma YAML rules
         run: |
           yamllint -d '{extends: relaxed, rules: {line-length: disable}}' rules/sigma/windows
