@@ -1,4 +1,4 @@
-# detection-engineering-lab
+# sigma-detection-lab
 
 Windows Sigma detection rules validated with `sigma-cli` (`pySigma 2.4.0` + `pySigma-validators-sigmahq 0.30.0`), compiled to Microsoft Sentinel KQL via `sigma convert -t kusto`, and tested against 10 real Windows `.evtx` attack captures (1,010 events) from [sbousseaden/EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES).
 
